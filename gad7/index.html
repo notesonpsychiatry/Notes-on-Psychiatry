@@ -172,6 +172,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offse
       <span class="fda" id="mfda"></span>
       <div class="alt" id="malt"></div>
       <div class="prn" id="mprn"></div>
+      <div class="row"><button class="btn ghost" id="copym" type="button">Copy for my note</button></div>
     </div>
   </div>
   <p class="warn"><b>Before you prescribe:</b> confirm there are no contraindications or drug interactions with the patient's individual history, and check dosing against the FDA label. This is a teaching aid for clinicians, not a treatment recommendation for any one patient.</p>
@@ -295,6 +296,18 @@ function mRender(){
 $("ctx").innerHTML=CTX.map(c=>`<button type="button" class="chip" data-c="${c[0]}" aria-pressed="false">${c[1]}</button>`).join("");
 $("prnctx").innerHTML=PCTX.map(c=>`<button type="button" class="chip" data-p="${c[0]}" aria-pressed="false">${c[1]}</button>`).join("");
 document.addEventListener("click",e=>{const c=e.target.closest("[data-c]");if(c){on.has(c.dataset.c)?on.delete(c.dataset.c):on.add(c.dataset.c);}const p=e.target.closest("[data-p]");if(p){pon.has(p.dataset.p)?pon.delete(p.dataset.p):pon.add(p.dataset.p);}mRender();});
+$("copym").addEventListener("click",e=>{
+  const total=scores.reduce((a,s)=>a+(s||0),0), n=scores.filter(s=>s!==null).length;
+  const [k,alts]=pickDrug(), d=DR[k], L=[];
+  if(n) L.push("GAD-7 "+total+"/21 ("+band(total)[2].toLowerCase()+").");
+  const f=CTX.filter(c=>on.has(c[0])).map(c=>c[1].toLowerCase()); if(f.length) L.push("Factors considered: "+f.join(", ")+".");
+  if(on.has("preg")) L.push("Pregnant or planning: sertraline considered; risks and benefits reviewed with patient; coordinate with OB.");
+  else { L.push("Medication considered: "+d[0]+" ("+d[2]+"). Fit: "+d[1].replace(/\.$/,"").toLowerCase()+"."); if(alts.length) L.push("Also reasonable: "+alts.map(a=>DR[a][0]).join(", ")+"."); }
+  const pr=[]; if(pon.has("night")) pr.push("hydroxyzine PRN at bedtime"); if(pon.has("phys")) pr.push("propranolol PRN for physical symptoms (off-label)");
+  if(pr.length) L.push("PRN bridge considered: "+pr.join("; ")+".");
+  L.push("[Confirm no contraindications or drug interactions with patient's individual history.]");
+  copy(L.join("\n"),e.currentTarget,"Copy for my note");
+});
 mRender();
 }
 </script>
