@@ -69,15 +69,15 @@ header{position:sticky;top:0;z-index:10;background:rgba(251,248,243,.92);backdro
 </header>
 
 <style>
-.hero{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(40px,6vw,80px);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(40px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
 .kick{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
-.hero h1{font-size:clamp(44px,6.4vw,76px);margin:14px 0 18px;max-width:14ch}
+.hero h1{font-size:clamp(44px,6.4vw,76px);margin:14px 0 18px}
 .hero h1 i{color:var(--rose)}
 .hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mu);max-width:44ch;margin:0 0 26px}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
 .photo{position:relative}
-.photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 50%;border-radius:28px;box-shadow:0 24px 50px rgba(46,42,58,.18)}
-.tag{position:absolute;left:-14px;top:22px;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 12px 28px rgba(46,42,58,.14);font-size:14px;line-height:1.35}
+.photo img{display:block;width:100%;height:auto;border-radius:28px;box-shadow:0 24px 50px rgba(46,42,58,.18)}
+.tag{position:absolute;left:-14px;bottom:26px;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 12px 28px rgba(46,42,58,.14);font-size:14px;line-height:1.35}
 .tag b{display:block;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600}
 @media (max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.tag{left:12px}}
 </style>
@@ -91,6 +91,10 @@ header{position:sticky;top:0;z-index:10;background:rgba(251,248,243,.92);backdro
       <a class="btn solid" href="https://beacons.ai/notesonpsychiatry">Get the free GAD-7 guide</a>
       <a class="btn ghost" href="#about">Meet Cassandra</a>
     </div>
+  </div>
+  <div class="photo">
+    <img src="/assets/cassandra-reading.jpg" alt="Cassandra in a cream armchair holding up a pink floral book in front of her face, bookshelves behind her" width="900" height="998">
+    <div class="tag"><b>Cassandra, PA-C</b>Psychiatric physician associate</div>
   </div>
 </section>
 
