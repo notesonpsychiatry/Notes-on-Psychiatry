@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAD-7 Clinician Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical, warm; a colleague's pocket card.
+   IDEA: the paper GAD-7 on a clipboard, made live.
+   PICTURE: the scorer itself, with a 0-21 ruler that fills as you tap.
+   COLOUR and TYPE: ink and blush with the anxiety-chapter rose; Instrument Serif + DM Sans.
+   LAYOUT: one calm column; score card sticks beside the items on wide screens. */
+:root{color-scheme:light dark;--bg:light-dark(#FBF7F8,#1C1922);--card:light-dark(#FFFFFF,#262230);--ink:light-dark(#2E2A3A,#F3EEF4);--mu:light-dark(#655C70,#B9AFC2);--rose:light-dark(#9E3A5C,#E58BA8);--rose2:light-dark(#F8E4EA,#3A2430);--line:light-dark(#EFD9E1,#3A3344);--lil:light-dark(#EEE7F6,#2D2838)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;margin:0;line-height:1.05;text-wrap:balance}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-top:28px;padding-bottom:8px}
+.brand{font-family:'Instrument Serif',serif;font-style:italic;font-size:20px;color:var(--rose)}
+.top h1{font-size:clamp(36px,6vw,52px);margin:10px 0 10px}
+.lead{color:var(--mu);max-width:62ch;margin:0}
+.frame{margin:18px 0 0;background:var(--lil);border-radius:16px;padding:14px 16px;max-width:760px}
+.frame b{display:block;font-size:14px;margin-bottom:2px}
+.frame p{margin:0;font-style:italic}
+</style>
+<header class="top wrap">
+  <div class="brand">notes on psychiatry</div>
+  <h1>The GAD-7, made usable</h1>
+  <p class="lead">Score it live, read what the number means, then ask the follow-up questions the screener misses. A free guide for new grad psych NPs and PAs.</p>
+  <div class="frame"><b>Open with a simple frame</b><p>"I'm going to ask a few quick questions about the last two weeks. For each one, tell me if it's happened not at all, a few days, more than half the days, or nearly every day."</p></div>
+</header>
+
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start;padding:22px 0 8px}
+.items{display:flex;flex-direction:column;gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.item .n{display:inline-flex;width:26px;height:26px;border-radius:13px;background:var(--rose2);color:var(--rose);font-weight:700;font-size:13px;align-items:center;justify-content:center;margin-right:8px}
+.item h3{display:inline;font-family:'DM Sans',sans-serif;font-weight:600;font-size:16.5px}
+.ask{color:var(--mu);font-size:14.5px;margin:6px 0 10px}
+.ask i{color:var(--rose);font-style:normal;font-weight:600;font-size:12.5px;margin-right:4px}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.opt{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:6px 6px;font-size:13.5px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:background .15s,border-color .15s}
+.opt small{font-weight:700;color:var(--rose);font-size:12px}
+.opt[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.opt[aria-pressed=true] small{color:#fff}
+.fn .opt small{display:none}
+.side{position:sticky;top:16px;display:flex;flex-direction:column;gap:12px}
+.score{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.big{display:flex;align-items:baseline;gap:6px}
+.big b{font-family:'Instrument Serif',serif;font-weight:400;font-size:72px;line-height:.9}
+.big span{color:var(--mu);font-size:18px}
+.band{display:inline-block;margin:8px 0 12px;padding:4px 12px;border-radius:999px;font-weight:600;font-size:14px;background:var(--lil);color:var(--ink)}
+.ruler{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,#F3EAF0 0 23.8%,#F2C9D6 23.8% 47.6%,#E28FAA 47.6% 71.4%,#9E3A5C 71.4%)}
+.pin{position:absolute;top:-5px;width:4px;height:24px;margin-left:-2px;border-radius:2px;background:var(--ink);transition:left .25s}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-top:6px}
+.meaning{font-size:14px;margin:12px 0 0}
+.count{font-size:13px;color:var(--mu);margin-top:8px}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--rose);background:var(--rose);color:#fff;font-weight:600;font-size:14px}
+.btn.ghost{background:transparent;color:var(--rose)}
+.note{font-size:13px;color:var(--mu);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+@media (max-width:820px){.tool{grid-template-columns:minmax(0,1fr)}.side{position:sticky;top:0;order:-1;z-index:2}
+ .score{padding:10px 14px 12px;border-radius:0 0 16px 16px;box-shadow:0 6px 18px rgba(46,42,58,.12);display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;align-items:center}
+ .big b{font-size:42px}.band{margin:0;justify-self:start;font-size:13px}.score .row{margin:0;grid-column:3;grid-row:1}#copy{display:none}
+ .ruler{grid-column:1/-1;margin-top:10px}.ticks,.count,.meaning,.side .note{display:none}}
+@media (max-width:480px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main class="wrap">
+<section class="tool" aria-label="GAD-7 scorer">
+  <div class="items">
+    <p style="margin:0;font-size:14px;color:var(--mu)"><b style="color:var(--ink)">Over the last 2 weeks, how often have you been bothered by the following problems?</b> Bold lines are the validated GAD-7 wording; the grey line is how I ask it out loud.</p>
+    <div id="items"></div>
+    <div class="item fn">
+      <h3>Functional impact (not scored)</h3>
+      <p class="ask"><i>How I ask it</i>How much do these feelings get in the way of work, home or getting along with people?</p>
+      <p class="ask" style="margin-top:-4px">Form wording: If you checked off any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people?</p>
+      <div class="opts" id="fn"></div>
+    </div>
+  </div>
+  <aside class="side">
+    <div class="score" aria-live="polite">
+      <div class="big"><b id="total">0</b><span>/ 21</span></div>
+      <div class="band" id="band">Tap a response per item</div>
+      <div class="ruler"><div class="pin" id="pin" style="left:0%"></div></div>
+      <div class="ticks"><span>0</span><span>5</span><span>10</span><span>15</span><span>21</span></div>
+      <p class="meaning" id="meaning">Scores of 5, 10 and 15 mark mild, moderate and severe anxiety.</p>
+      <div class="count" id="count">0 of 7 answered</div>
+      <div class="row"><button class="btn" id="copy" type="button">Copy summary</button><button class="btn ghost" id="reset" type="button">Clear</button></div>
+    </div>
+    <div class="note">The GAD-7 is a screener, not a diagnosis. A score of 10 or more calls for further evaluation; at that cutoff it caught 89% of GAD cases with 82% specificity in the original study.</div>
+  </aside>
+</section>
+</main>
+
+<style>
+.sec{padding-top:30px;padding-bottom:6px}
+.sec h2{font-size:clamp(30px,4.5vw,42px);margin-bottom:6px}
+.sec .lead{margin-bottom:16px}
+.bands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.bands div{border-radius:14px;padding:12px 14px;font-size:14px}
+.bands b{display:block;font-size:20px;font-family:'Instrument Serif',serif;font-weight:400}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.q b{color:var(--rose);font-size:13px;letter-spacing:.02em}
+.q p{margin:4px 0 0;font-size:15.5px}
+.tip{margin-top:12px;background:var(--rose2);border-radius:14px;padding:12px 16px;font-size:15px}
+@media (max-width:700px){.bands{grid-template-columns:repeat(2,minmax(0,1fr))}.qs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec wrap" aria-labelledby="b-h">
+  <h2 id="b-h">What the score means</h2>
+  <p class="lead">Severity bands from the original validation study. Pair the number with the interview, not instead of it.</p>
+  <div class="bands">
+    <div style="background:#F3EAF0;color:#2E2A3A"><b>0–4</b>Minimal</div>
+    <div style="background:#F2C9D6;color:#2E2A3A"><b>5–9</b>Mild</div>
+    <div style="background:#E28FAA;color:#2E2A3A"><b>10–14</b>Moderate</div>
+    <div style="background:#9E3A5C;color:#FFFFFF"><b>15–21</b>Severe</div>
+  </div>
+  <p class="tip">The GAD-7 also flags panic disorder, social anxiety and PTSD reasonably well, so a high score means "anxiety disorder likely," not "GAD confirmed." The questions below help you sort out which one.</p>
+</section>
+
+<section class="sec wrap" aria-labelledby="q-h">
+  <h2 id="q-h">Follow-up questions the GAD-7 misses</h2>
+  <p class="lead">The GAD-7 covers worry, restlessness and irritability, but not duration or the other DSM-5-TR symptoms. These fill the gaps.</p>
+  <div class="qs" id="qs"></div>
+  <div class="row"><button class="btn ghost" id="copyq" type="button">Copy all questions</button></div>
+  <p class="tip"><b>Listen for the pattern:</b> worry across several areas of life points toward GAD. One focus (being judged, a trauma reminder, the next panic attack, an illness) points toward a differential.</p>
+</section>
+
+
+<style>
+.medw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
+.chipset{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px}
+.chip[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.lbl{font-size:13px;font-weight:700;color:var(--mu);letter-spacing:.02em}
+.pick{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.pick .now{font-size:13.5px;color:var(--mu)}
+.pick h3{font-size:clamp(30px,4vw,40px);margin:6px 0 4px;color:var(--rose)}
+.pick .why{margin:0 0 10px}
+.fda{display:inline-block;font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--lil)}
+.alt{margin-top:12px;font-size:14.5px}
+.alt b{display:block;font-size:13px;color:var(--mu);letter-spacing:.02em}
+.prn{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;font-size:14.5px}
+.warn{margin-top:14px;background:#2E2A3A;color:#F7F3EC;border-radius:14px;padding:12px 16px;font-size:14.5px}
+@media (max-width:760px){.medw{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec wrap" aria-labelledby="m-h">
+  <h2 id="m-h">From score to a first medication</h2>
+  <p class="lead">My cheat sheet for choosing where to start. Tap what fits your patient and it updates with your GAD-7 score above.</p>
+  <div class="medw">
+    <div>
+      <div class="lbl">ALSO PRESENT</div>
+      <div class="chipset" id="ctx"></div>
+      <div class="lbl">FOR A PRN BRIDGE</div>
+      <div class="chipset" id="prnctx"></div>
+    </div>
+    <div class="pick" aria-live="polite">
+      <div class="now" id="mnow"></div>
+      <h3 id="mdrug">Escitalopram</h3>
+      <p class="why" id="mwhy"></p>
+      <span class="fda" id="mfda"></span>
+      <div class="alt" id="malt"></div>
+      <div class="prn" id="mprn"></div>
+    </div>
+  </div>
+  <p class="warn"><b>Before you prescribe:</b> confirm there are no contraindications or drug interactions with the patient's individual history, and check dosing against the FDA label. This is a teaching aid for clinicians, not a treatment recommendation for any one patient.</p>
+</section>
+<section class="sec wrap" aria-labelledby="r-h">
+  <h2 id="r-h">Before you call it GAD</h2>
+  <div class="qs">
+    <div class="q"><b>Rule out medical causes</b><p>Hyperthyroidism, arrhythmia, hypoglycemia, asthma or COPD, B12 deficiency. New anxiety later in life with no prior history is a clue.</p></div>
+    <div class="q"><b>Rule out substances</b><p>Caffeine, stimulants, decongestants, steroids, thyroid medication, and withdrawal from alcohol or benzodiazepines.</p></div>
+  </div>
+</section>
+
+<style>
+.cta{margin:34px 0 0;background:#2E2A3A;color:#F7F3EC;padding:34px 0}
+.cta h2{font-size:clamp(30px,4.5vw,42px)}
+.cta p{color:#D9D0E2;max-width:62ch}
+.cta a{color:#F2B4C8;font-weight:600}
+.foot{padding-top:20px;padding-bottom:34px;font-size:13px;color:var(--mu)}
+.foot p{margin:0 0 6px}
+</style>
+<section class="cta">
+  <div class="wrap">
+    <h2>Want the whole anxiety chapter?</h2>
+    <p>This page comes from the Notes on Psychiatry clinical toolkit: one quick-reference page per diagnosis, with criteria, interview questions, screeners, rule-outs, differentials and treatment. It's coming soon.</p>
+    <p>Follow <b>@notesonpsychiatry</b> on <a href="https://www.tiktok.com/@notesonpsychiatry">TikTok</a> and <a href="https://www.instagram.com/notesonpsychiatry">Instagram</a> to hear when it launches.</p>
+  </div>
+</section>
+<footer class="foot wrap">
+  <p>For clinician education only. Not medical advice, and not a substitute for clinical judgment or a full evaluation.</p>
+  <p>GAD-7: Spitzer RL, Kroenke K, Williams JBW, Löwe B. Arch Intern Med. 2006;166(10):1092-1097. No permission required to reproduce, translate, display or distribute.</p>
+  <p>Nothing you tap on this page is saved or sent anywhere.</p>
+</footer>
+
+<script>
+{
+const ITEMS=[
+ ["Feeling nervous, anxious, or on edge","How often have you felt nervous, jittery or on edge?"],
+ ["Not being able to stop or control worrying","When you start worrying, how often is it hard to turn it off?"],
+ ["Worrying too much about different things","How often do you find yourself worrying about a lot of different things?"],
+ ["Trouble relaxing","How often is it hard to relax, even when you have time to?"],
+ ["Being so restless that it is hard to sit still","How often do you feel so restless it's hard to sit still?"],
+ ["Becoming easily annoyed or irritable","How often do you get annoyed or snap at people more easily than usual?"],
+ ["Feeling afraid, as if something awful might happen","How often do you feel like something bad is about to happen?"]];
+const OPTS=["Not at all","Several days","More than half the days","Nearly every day"];
+const FN=["Not difficult at all","Somewhat difficult","Very difficult","Extremely difficult"];
+const QS=[
+ ["Duration","How long has worrying been a problem? Has it been most days for six months or more?"],
+ ["Fatigue","Do you get worn out more easily than you used to?"],
+ ["Concentration","Does your mind go blank or wander when you're trying to focus?"],
+ ["Muscle tension","Do you notice tight shoulders, a clenched jaw or aches?"],
+ ["Sleep","Is it hard to fall asleep or stay asleep because your mind won't slow down? Do you wake up rested?"],
+ ["Worry content","What kinds of things do you worry about most?"]];
+const BANDS=[[0,4,"Minimal","Below the mild range. Still ask about worry if the history points that way."],
+ [5,9,"Mild","Mild symptoms. Watch duration and impairment; recheck over time."],
+ [10,14,"Moderate","At or above 10: further evaluation is recommended."],
+ [15,21,"Severe","Severe range: further evaluation is recommended."]];
+const scores=Array(7).fill(null); let fn=null;
+const $=id=>document.getElementById(id);
+$("items").innerHTML=ITEMS.map((it,i)=>`<div class="item"><span class="n">${i+1}</span><h3>${it[0]}</h3><p class="ask"><i>How I ask it</i>${it[1]}</p><div class="opts" role="group" aria-label="Item ${i+1}">${OPTS.map((o,v)=>`<button type="button" class="opt" data-i="${i}" data-v="${v}" aria-pressed="false"><small>${v}</small>${o}</button>`).join("")}</div></div>`).join("");
+$("fn").innerHTML=FN.map((o,v)=>`<button type="button" class="opt" data-f="${v}" aria-pressed="false"><small>${v}</small>${o}</button>`).join("");
+$("qs").innerHTML=QS.map(q=>`<div class="q"><b>${q[0]}</b><p>${q[1]}</p></div>`).join("");
+function band(t){return BANDS.find(b=>t>=b[0]&&t<=b[1]);}
+function render(){
+  const answered=scores.filter(s=>s!==null).length, total=scores.reduce((a,s)=>a+(s||0),0);
+  document.querySelectorAll(".opt[data-i]").forEach(b=>b.setAttribute("aria-pressed",scores[+b.dataset.i]===+b.dataset.v));
+  document.querySelectorAll(".opt[data-f]").forEach(b=>b.setAttribute("aria-pressed",fn===+b.dataset.f));
+  $("total").textContent=total; $("count").textContent=answered+" of 7 answered"+(answered===7?" · complete":"");
+  $("pin").style.left=(total/21*100)+"%";
+  const b=band(total), el=$("band");
+  if(!answered){el.textContent="Tap a response per item";el.style.background="";el.style.color="";$("meaning").textContent="Scores of 5, 10 and 15 mark mild, moderate and severe anxiety.";return;}
+  const col={Minimal:["#F3EAF0","#2E2A3A"],Mild:["#F2C9D6","#2E2A3A"],Moderate:["#E28FAA","#2E2A3A"],Severe:["#9E3A5C","#FFFFFF"]}[b[2]];
+  el.textContent=b[2]+(answered<7?" so far":""); el.style.background=col[0]; el.style.color=col[1];
+  $("meaning").textContent=b[3];
+}
+document.addEventListener("click",e=>{
+  const o=e.target.closest(".opt"); if(!o) return;
+  if(o.dataset.i!==undefined){const i=+o.dataset.i,v=+o.dataset.v;scores[i]=scores[i]===v?null:v;}
+  else{const v=+o.dataset.f;fn=fn===v?null:v;}
+  render();
+});
+$("reset").addEventListener("click",()=>{scores.fill(null);fn=null;render();mRender();});
+async function copy(text,btn,label){try{await navigator.clipboard.writeText(text);btn.textContent="Copied";}catch(err){btn.textContent="Copy not allowed here";}setTimeout(()=>btn.textContent=label,1600);}
+$("copy").addEventListener("click",e=>{
+  const total=scores.reduce((a,s)=>a+(s||0),0), n=scores.filter(s=>s!==null).length, b=band(total);
+  const t="GAD-7 total "+total+"/21 ("+b[2].toLowerCase()+(n<7?", "+n+" of 7 items answered":"")+")"+(fn!==null?". Functional impact: "+FN[fn].toLowerCase():"")+".";
+  copy(t,e.currentTarget,"Copy summary");
+});
+$("copyq").addEventListener("click",e=>copy(QS.map(q=>q[0]+": "+q[1]).join("\n"),e.currentTarget,"Copy all questions"));
+render();
+
+const CTX=[["ssri","Already tried an SSRI"],["pain","Chronic pain"],["preg","Pregnant or planning"],["panic","Panic attacks"],["social","Social anxiety"],["adh","Missed doses likely"],["meds","On many other meds"]];
+const PCTX=[["night","Worse at bedtime"],["phys","Racing heart, shaking, performance"]];
+const DR={
+ esc:["Escitalopram","GAD; fewest drug interactions.","FDA approved for GAD"],
+ ser:["Sertraline","Panic, social anxiety, pregnancy.","FDA approved for panic and social anxiety; off-label for GAD"],
+ flu:["Fluoxetine","Panic; long half-life eases stopping and forgives missed doses.","FDA approved for panic disorder; off-label for GAD"],
+ ven:["Venlafaxine XR","After an SSRI fails.","FDA approved for GAD, panic and social anxiety"],
+ dul:["Duloxetine","Anxiety with chronic pain.","FDA approved for GAD and several pain conditions"]};
+const on=new Set(), pon=new Set();
+function pickDrug(){
+  if(on.has("ssri")) return on.has("pain")?["dul",["ven"]]:["ven",["dul"]];
+  if(on.has("pain")) return ["dul",["ven"]];
+  if(on.has("preg")) return ["ser",[]];
+  if(on.has("panic")||on.has("social")) return on.has("adh")&&on.has("panic")&&!on.has("social")?["flu",["ser"]]:["ser",on.has("panic")?["flu"]:["esc"]];
+  if(on.has("adh")) return ["flu",["esc"]];
+  return ["esc",["ser"]];
+}
+function mRender(){
+  document.querySelectorAll("[data-c]").forEach(b=>b.setAttribute("aria-pressed",on.has(b.dataset.c)));
+  document.querySelectorAll("[data-p]").forEach(b=>b.setAttribute("aria-pressed",pon.has(b.dataset.p)));
+  const total=scores.reduce((a,s)=>a+(s||0),0), n=scores.filter(s=>s!==null).length;
+  $("mnow").textContent=!n?"Score the GAD-7 above to see where your patient lands.":"GAD-7 "+total+"/21, "+band(total)[2].toLowerCase()+". "+(total>=10?"Medication is usually part of the conversation at this level, alongside therapy.":"Mild symptoms often start with therapy and follow-up; medication still fits if impairment is significant.");
+  const [k,alts]=pickDrug(), d=DR[k];
+  $("mdrug").textContent="Start with "+d[0]; $("mwhy").textContent=d[1]; $("mfda").textContent=d[2];
+  $("malt").innerHTML=alts.length?"<b>ALSO REASONABLE</b>"+alts.map(a=>DR[a][0]+": "+DR[a][1]+" ("+DR[a][2]+")").join("<br>"):"";
+  if(on.has("preg")) $("malt").innerHTML="<b>IN PREGNANCY</b>Sertraline is often a first choice in pregnancy and lactation. Weigh risks and benefits with the patient, and coordinate with their OB.";
+  const pr=[]; if(pon.has("night")) pr.push("<b>Hydroxyzine</b> for anxiety at bedtime (sedating; FDA approved for anxiety)");
+  if(pon.has("phys")) pr.push("<b>Propranolol</b> for racing heart, shaking or performance anxiety (off-label; avoid in asthma)");
+  $("mprn").innerHTML=pr.length?"<span class=\"lbl\">PRN UNTIL PREVENTION KICKS IN</span><br>"+pr.join("<br>"):"<span class=\"lbl\">PRN BRIDGE</span><br>Tap a PRN need to see my first picks while the daily medication takes effect.";
+}
+$("ctx").innerHTML=CTX.map(c=>`<button type="button" class="chip" data-c="${c[0]}" aria-pressed="false">${c[1]}</button>`).join("");
+$("prnctx").innerHTML=PCTX.map(c=>`<button type="button" class="chip" data-p="${c[0]}" aria-pressed="false">${c[1]}</button>`).join("");
+document.addEventListener("click",e=>{const c=e.target.closest("[data-c]");if(c){on.has(c.dataset.c)?on.delete(c.dataset.c):on.add(c.dataset.c);}const p=e.target.closest("[data-p]");if(p){pon.has(p.dataset.p)?pon.delete(p.dataset.p):pon.add(p.dataset.p);}mRender();});
+mRender();
+}
+</script>
+</body>
+</html>

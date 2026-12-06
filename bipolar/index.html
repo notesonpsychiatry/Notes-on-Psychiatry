@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bipolar vs Borderline Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical, warm; a colleague's pocket card for a hard differential.
+   IDEA: a balance scale: each answer tips toward an episodic (bipolar) or a pervasive (borderline) pattern.
+   PICTURE: the live compass bar that leans as you answer.
+   COLOUR and TYPE: mood-chapter purple with a rose counterweight on lilac; Instrument Serif + DM Sans.
+   LAYOUT: one calm column; compass sticks beside the questions on wide screens, pinned on top on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#F8F5FB,#1B1822);--card:light-dark(#FFFFFF,#252130);--ink:light-dark(#2E2A3A,#F3EEF6);--mu:light-dark(#5F566E,#B8AEC6);--bp:light-dark(#5B3F8C,#B79BE6);--bd:light-dark(#A8406E,#E792B6);--lil:light-dark(#EDE5F6,#2D2739);--line:light-dark(#E3D8EF,#3A3346)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;margin:0;line-height:1.05;text-wrap:balance}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--bp);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-top:28px;padding-bottom:8px}
+.brand{font-family:'Instrument Serif',serif;font-style:italic;font-size:20px;color:var(--bp)}
+.top h1{font-size:clamp(36px,6vw,52px);margin:10px 0}
+.top h1 i{color:var(--bp)}
+.lead{color:var(--mu);max-width:62ch;margin:0}
+.frame{margin:18px 0 0;background:var(--lil);border-radius:16px;padding:14px 16px;max-width:760px}
+.frame>b{display:block;font-size:14px;margin-bottom:2px}
+.frame p{margin:0}
+</style>
+<header class="top wrap">
+  <div class="brand">notes on psychiatry</div>
+  <h1>Bipolar spectrum or <i>borderline?</i></h1>
+  <p class="lead">The differential I see misread most often. Tap what the history shows for each question and watch which pattern it leans toward, then use the reference below to confirm it. A free guide for new grad psych NPs and PAs.</p>
+  <div class="frame"><b>The one idea to hold onto</b><p>A bipolar episode is always a <b>change from the patient's baseline</b>, with a start and an end. Borderline personality disorder is a <b>chronic pattern</b> that sits close to how the patient usually is.</p></div>
+</header>
+
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:24px;align-items:start;padding-top:22px;padding-bottom:8px}
+.items{display:flex;flex-direction:column;gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.item .n{display:inline-flex;width:26px;height:26px;border-radius:13px;background:var(--lil);color:var(--bp);font-weight:700;font-size:13px;align-items:center;justify-content:center;margin-right:8px}
+.item h3{display:inline;font-family:'DM Sans',sans-serif;font-weight:600;font-size:16.5px}
+.ask{color:var(--mu);font-size:14.5px;margin:6px 0 10px}
+.ask i{color:var(--bp);font-style:normal;font-weight:600;font-size:12.5px;margin-right:4px}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px}
+.opt{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:8px 10px;font-size:14px;line-height:1.25;text-align:left;transition:background .15s,border-color .15s}
+.opt small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.02em;margin-bottom:2px}
+.opt.p small{color:var(--bp)}.opt.b small{color:var(--bd)}.opt.u{text-align:center;color:var(--mu)}
+.opt.p[aria-pressed=true]{background:var(--bp);border-color:var(--bp);color:#fff}
+.opt.b[aria-pressed=true]{background:var(--bd);border-color:var(--bd);color:#fff}
+.opt.u[aria-pressed=true]{background:var(--lil);border-color:var(--mu);color:var(--ink)}
+.opt[aria-pressed=true] small{color:#fff}
+.side{position:sticky;top:16px;display:flex;flex-direction:column;gap:12px}
+.score{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.score h3{font-family:'DM Sans',sans-serif;font-weight:600;font-size:14px;color:var(--mu);margin-bottom:10px}
+.ends{display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.ends span:first-child{color:var(--bd)}.ends span:last-child{color:var(--bp)}
+.track{position:relative;height:16px;border-radius:8px;margin:6px 0 4px;background:linear-gradient(90deg,var(--bd),#E7DDF1 45% 55%,var(--bp))}
+.pin{position:absolute;top:-6px;width:6px;height:28px;margin-left:-3px;border-radius:3px;background:var(--ink);transition:left .3s}
+.verdict{font-family:'Instrument Serif',serif;font-size:30px;line-height:1.1;margin:12px 0 4px}
+.tally{display:flex;gap:10px;font-size:13px;color:var(--mu);flex-wrap:wrap}
+.tally b{color:var(--ink)}
+.meaning{font-size:14px;margin:10px 0 0}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--bp);background:var(--bp);color:#fff;font-weight:600;font-size:14px}
+.btn.ghost{background:transparent;color:var(--bp)}
+.note{font-size:13px;color:var(--mu);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+@media (max-width:820px){.tool{grid-template-columns:minmax(0,1fr)}.side{position:sticky;top:0;order:-1;z-index:2}
+ .score{padding:10px 14px 12px;border-radius:0 0 16px 16px;box-shadow:0 6px 18px rgba(46,42,58,.14)}
+ .score h3,.meaning,.side .note,#copy{display:none}.verdict{font-size:20px;margin:6px 0 0}.row{margin-top:6px}}
+@media (max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}.opt.u{text-align:left}}
+</style>
+<main class="wrap">
+<section class="tool" aria-label="Pattern check">
+  <div class="items" id="items"></div>
+  <aside class="side">
+    <div class="score" aria-live="polite">
+      <h3>Which way the history leans</h3>
+      <div class="ends"><span>Borderline pattern</span><span>Bipolar pattern</span></div>
+      <div class="track"><div class="pin" id="pin" style="left:50%"></div></div>
+      <div class="verdict" id="verdict">Start with question 1</div>
+      <div class="tally"><span><b id="tb">0</b> borderline</span><span><b id="tp">0</b> bipolar</span><span><b id="tu">0</b> unclear</span><span id="left">7 to go</span></div>
+      <p class="meaning" id="meaning">Each answer tips the pin. This is a way to organize the history, not a scored test.</p>
+      <div class="row"><button class="btn" id="copy" type="button">Copy summary</button><button class="btn ghost" id="reset" type="button">Clear</button></div>
+    </div>
+    <div class="note">The two can co-occur. A mixed result is a reason to get more history and collateral, not to pick one.</div>
+  </aside>
+</section>
+</main>
+
+<style>
+.sec{padding-top:32px;padding-bottom:6px}
+.sec h2{font-size:clamp(30px,4.5vw,42px);margin-bottom:6px}
+.sec .lead{margin-bottom:16px}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:15px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:11px 14px;border-top:1px solid var(--line)}
+.cmp thead th{border-top:0;font-size:13px;letter-spacing:.02em;color:#fff}
+.cmp thead th:nth-child(1){background:var(--ink)}.cmp thead th:nth-child(2){background:var(--bp)}.cmp thead th:nth-child(3){background:var(--bd)}
+.cmp tbody th{font-weight:600;width:22%}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.card b.k{color:var(--bp);font-size:13px;letter-spacing:.02em}
+.card p{margin:4px 0 0;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{background:var(--lil);border-radius:999px;padding:4px 10px;font-size:13.5px}
+.tip{margin-top:12px;background:var(--lil);border-radius:14px;padding:12px 16px;font-size:15px}
+@media (max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}
+ .cmp thead{display:none}.cmp tr{display:grid;padding:8px 0;border-top:1px solid var(--line)}.cmp th,.cmp td{border:0;padding:4px 14px}.cmp tbody th{width:auto}
+ .cmp td::before{display:block;font-size:12px;font-weight:700;letter-spacing:.02em}.cmp td:nth-child(2)::before{content:"Bipolar spectrum";color:var(--bp)}.cmp td:nth-child(3)::before{content:"Borderline PD";color:var(--bd)}}
+</style>
+<section class="sec wrap" aria-labelledby="c-h">
+  <h2 id="c-h">Side by side</h2>
+  <p class="lead">Where the two overlap on paper, and how they separate in the history.</p>
+  <table class="cmp">
+    <thead><tr><th>Feature</th><th>Bipolar spectrum</th><th>Borderline personality disorder</th></tr></thead>
+    <tbody>
+      <tr><th>Time course</th><td>Episodic: distinct episodes with a start and an end, and a return toward baseline between them</td><td>Pervasive: a long-standing pattern beginning by early adulthood</td></tr>
+      <tr><th>Mood shifts</th><td>Sustained for days to weeks (at least 4 days for hypomania, 1 week for mania)</td><td>Minutes to hours, usually a few hours and rarely more than a few days</td></tr>
+      <tr><th>Triggers</th><td>Often no clear trigger; the mood builds on its own</td><td>Strongly reactive, often to relationships and perceived rejection</td></tr>
+      <tr><th>Mood quality</th><td>Elevated, expansive or persistently irritable, with more energy and activity</td><td>Shifts among anger, anxiety, sadness and emptiness</td></tr>
+      <tr><th>Sleep</th><td>Doesn't need sleep and isn't tired the next day</td><td>Can't sleep, and feels it; poor sleep here is nonspecific</td></tr>
+      <tr><th>Core features</th><td>Grandiosity, racing thoughts, pressured speech, more goal-directed activity</td><td>Fear of abandonment, unstable relationships and self-image, chronic emptiness</td></tr>
+    </tbody>
+  </table>
+</section>
+
+
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--bp);background:transparent;color:var(--bp);font-weight:600;font-size:14.5px}
+.tab[aria-selected=true]{background:var(--bp);color:#fff}
+.tab.bdt{border-color:var(--bd);color:var(--bd)}.tab.bdt[aria-selected=true]{background:var(--bd);color:#fff}
+.ck{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.list{display:flex;flex-direction:column;gap:8px}
+.sym{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);min-height:48px}
+.sym .box{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:700;margin-top:1px}
+.sym b{display:block;font-size:15px}
+.sym span.q{display:block;color:var(--mu);font-size:14.5px}
+.sym[aria-pressed=true]{border-color:var(--acc)}
+.sym[aria-pressed=true] .box{background:var(--acc);border-color:var(--acc)}
+.gate{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.gate b{font-size:14px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.seg button{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:14px}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.res{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.res .cnt{font-family:'Instrument Serif',serif;font-size:60px;line-height:.9}
+.res .cnt span{font-size:20px;color:var(--mu);font-family:'DM Sans',sans-serif}
+.dots{display:flex;gap:4px;margin:10px 0}
+.dots i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.dots i.on{background:var(--acc)}
+.res p{font-size:14px;margin:8px 0 0}
+@media (max-width:820px){.ck{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}}
+</style>
+<section class="sec wrap" aria-labelledby="k-h" id="checks">
+  <h2 id="k-h">Symptom check, in plain words</h2>
+  <p class="lead">The same ground the MDQ and MSI-BPD cover, asked the way I'd ask it, and counted against the DSM-5-TR symptom thresholds. Tap each one the history supports.</p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tm" aria-selected="true" type="button">Mania or hypomania</button>
+    <button class="tab bdt" role="tab" id="tbp" aria-selected="false" type="button">Borderline traits</button>
+  </div>
+  <div class="ck">
+    <div>
+      <div id="gates"></div>
+      <div class="list" id="syms"></div>
+    </div>
+    <aside class="res" aria-live="polite">
+      <div class="cnt" id="kc">0 <span id="kof">of 7</span></div>
+      <div class="dots" id="kd"></div>
+      <b id="kv">Tap what the history supports</b>
+      <p id="km"></p>
+      <div class="row"><button class="btn ghost" id="kr" type="button">Clear</button></div>
+    </aside>
+  </div>
+</section>
+<section class="sec wrap" aria-labelledby="s-h">
+  <h2 id="s-h">The bipolar spectrum in brief</h2>
+  <p class="lead">Summarized from DSM-5-TR. Check the full criteria before you diagnose.</p>
+  <div class="grid2">
+    <div class="card"><b class="k">Mania</b><p>At least 1 week of elevated, expansive or irritable mood with more energy, most of the day, nearly every day (any length if hospitalized). Causes marked impairment, needs hospitalization or has psychotic features.</p></div>
+    <div class="card"><b class="k">Hypomania</b><p>At least 4 consecutive days of the same change, observable by others, without marked impairment, hospitalization or psychosis. Often subtle, so collateral matters.</p></div>
+  </div>
+  <div class="card" style="margin-top:10px"><b class="k">Both need 3 or more of these (4 if the mood is only irritable)</b>
+    <div class="chips"><span>Distractibility</span><span>Inflated self-esteem or grandiosity</span><span>Less need for sleep</span><span>More talkative or pressured speech</span><span>Racing thoughts or flight of ideas</span><span>More goal-directed activity or agitation</span><span>Risky activities with painful consequences</span></div></div>
+  <div class="grid2" style="margin-top:10px">
+    <div class="card"><b class="k">Bipolar I</b><p>At least one manic episode. Depressive episodes are common but not required.</p></div>
+    <div class="card"><b class="k">Bipolar II</b><p>At least one hypomanic and one major depressive episode, and never a manic episode.</p></div>
+    <div class="card"><b class="k">Cyclothymic disorder</b><p>At least 2 years (1 in children and teens) of many hypomanic and depressive symptom periods that never meet full episode criteria.</p></div>
+    <div class="card"><b class="k">"With mixed features"</b><p>A specifier, not a separate episode: manic or hypomanic and depressive symptoms in the same episode. DSM-5 replaced the old "mixed episode."</p></div>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="t-h">
+  <h2 id="t-h">Screeners to pair with the interview</h2>
+  <p class="lead">The symptom check above covers the same ground in plain words. The screeners themselves are copyrighted, so use the official forms; here's how they're read.</p>
+  <div class="grid2">
+    <div class="card"><b class="k">MDQ (Mood Disorder Questionnaire)</b><p>Positive screen: 7 or more of the 13 symptom items, several of them in the same period of time, and moderate or serious problems as a result.</p></div>
+    <div class="card"><b class="k" style="color:var(--bd)">MSI-BPD (McLean Screening Instrument)</b><p>10 yes-or-no items; a score of 7 or more is the usual cutoff for further evaluation.</p></div>
+  </div>
+  <p class="tip">Both are screeners. A positive result means "evaluate further," never "diagnosed."</p>
+</section>
+
+<section class="sec wrap" aria-labelledby="r-h">
+  <h2 id="r-h">Before you call it bipolar</h2>
+  <div class="grid2">
+    <div class="card"><b class="k">Substances and medications</b><p>Stimulants, cocaine, steroids, and intoxication or withdrawal. Mania that starts on an antidepressant and outlasts the drug's effects counts toward bipolar I.</p></div>
+    <div class="card"><b class="k">Medical causes</b><p>Hyperthyroidism, neurologic illness and other medical conditions. A first manic episode later in life with no prior history is a clue to look harder.</p></div>
+  </div>
+  <p class="tip"><b>Bonus tip:</b> for hypomania, collateral is gold. Loved ones often notice the change before the patient does, and in hindsight many patients say they felt "off" but weren't sure why.</p>
+</section>
+
+<style>
+.cta{margin-top:34px;background:#2E2A3A;color:#F7F3EC;padding-top:34px;padding-bottom:34px}
+.cta h2{font-size:clamp(30px,4.5vw,42px)}
+.cta p{color:#D9D0E2;max-width:62ch}
+.cta a{color:#CDB6EC;font-weight:600}
+.foot{padding-top:20px;padding-bottom:34px;font-size:13px;color:var(--mu)}
+.foot p{margin:0 0 6px}
+</style>
+<section class="cta">
+  <div class="wrap">
+    <h2>Want the whole mood chapter?</h2>
+    <p>This page comes from the Notes on Psychiatry clinical toolkit: one quick-reference page per diagnosis, with criteria, interview questions, screeners, rule-outs, differentials and treatment. It's coming soon.</p>
+    <p>Follow <b>@notesonpsychiatry</b> on <a href="https://www.tiktok.com/@notesonpsychiatry">TikTok</a> and <a href="https://www.instagram.com/notesonpsychiatry">Instagram</a> to hear when it launches.</p>
+  </div>
+</section>
+<footer class="foot wrap">
+  <p>For clinician education only. Not medical advice, and not a substitute for clinical judgment or a full evaluation. The pattern check is an interviewing aid, not a validated instrument.</p>
+  <p>Criteria summarized from DSM-5-TR (American Psychiatric Association, 2022). MDQ: Hirschfeld RMA et al. Am J Psychiatry. 2000;157(11):1873-1875. MSI-BPD: Zanarini MC et al. J Pers Disord. 2003;17(6):568-573.</p>
+  <p>Nothing you tap on this page is saved or sent anywhere.</p>
+</footer>
+
+<script>
+{
+const Q=[
+ ["How long do the mood shifts last?","Did it last a few hours, or did it stick around for days?",["Minutes to hours","Days to weeks, sustained"]],
+ ["What sets them off?","Was there something that happened right before, or did it seem to come out of nowhere?",["A clear emotional or relationship trigger","No obvious trigger; it builds on its own"]],
+ ["What happens to sleep?","Did you feel like you couldn't sleep, or like you didn't need to sleep?",["Couldn't sleep, and felt tired","Didn't need it, and still had energy"]],
+ ["Is it a change from baseline?","Is this different from how you usually are, or is it how things have been for as long as you remember?",["Close to their usual self, for years","A clear change, with a start and an end"]],
+ ["What does the mood feel like?","Describe the high or the bad stretch. What was going on inside?",["Shifts among anger, emptiness, anxiety, sadness","Elevated or irritable, with more energy and activity"]],
+ ["What does collateral say?","Ask a partner or family member: have they seen a stretch where the patient wasn't themselves?",["A long-standing pattern in relationships","A distinct period of acting differently"]],
+ ["Any first-degree relative with bipolar disorder?","Has anyone in your family been diagnosed with bipolar disorder or had a manic episode?",["No",
+ "Yes"]]];
+const ans=Array(Q.length).fill(null);
+const $=id=>document.getElementById(id);
+$("items").innerHTML=Q.map((q,i)=>`<div class="item"><span class="n">${i+1}</span><h3>${q[0]}</h3><p class="ask"><i>How I ask it</i>${q[1]}</p><div class="opts" role="group" aria-label="Question ${i+1}">
+<button type="button" class="opt b" data-i="${i}" data-v="b" aria-pressed="false"><small>${i===6?"NEUTRAL":"BORDERLINE"}</small>${q[2][0]}</button>
+<button type="button" class="opt p" data-i="${i}" data-v="p" aria-pressed="false"><small>BIPOLAR</small>${q[2][1]}</button>
+<button type="button" class="opt u" data-i="${i}" data-v="u" aria-pressed="false">Unclear</button></div></div>`).join("");
+function counts(){let b=0,p=0,u=0;ans.forEach((a,i)=>{if(a==="p")p++;else if(a==="b"&&i!==6)b++;else if(a)u++;});return {b,p,u,n:ans.filter(a=>a).length};}
+function render(){
+  document.querySelectorAll(".opt").forEach(o=>o.setAttribute("aria-pressed",ans[+o.dataset.i]===o.dataset.v));
+  const c=counts(); $("tb").textContent=c.b; $("tp").textContent=c.p; $("tu").textContent=c.u;
+  $("left").textContent=c.n===Q.length?"all answered":(Q.length-c.n)+" to go";
+  const lean=(c.p-c.b)/Math.max(1,c.p+c.b); $("pin").style.left=(50+lean*46)+"%";
+  let v,m;
+  if(!c.n){v="Start with question 1";m="Each answer tips the pin. This is a way to organize the history, not a scored test.";}
+  else if(c.p+c.b===0){v="Not enough yet";m="Unclear answers don't tip the scale. Collateral and old records often settle them.";}
+  else if(lean>=0.5){v="Leans bipolar";m="An episodic picture. Confirm discrete episodes and their length against DSM-5-TR, screen with the MDQ, and rule out substances and medical causes.";}
+  else if(lean<=-0.5){v="Leans borderline";m="A pervasive, reactive picture. Ask about abandonment fears, relationships, self-image and self-harm, and consider the MSI-BPD.";}
+  else {v="Mixed picture";m="Both patterns show up. They can co-occur: get collateral, map the timeline, and look for distinct episodes on top of the chronic pattern.";}
+  $("verdict").textContent=v; $("meaning").textContent=m;
+}
+document.addEventListener("click",e=>{const o=e.target.closest(".opt");if(!o)return;const i=+o.dataset.i;ans[i]=ans[i]===o.dataset.v?null:o.dataset.v;render();});
+$("reset").addEventListener("click",()=>{ans.fill(null);render();});
+$("copy").addEventListener("click",async e=>{
+  const btn=e.currentTarget,c=counts();
+  const lines=Q.map((q,i)=>ans[i]?q[0]+" "+(ans[i]==="u"?"Unclear":ans[i]==="p"?q[2][1]:q[2][0]):null).filter(Boolean);
+  const t="Bipolar vs borderline pattern check: "+$("verdict").textContent.toLowerCase()+" ("+c.p+" bipolar, "+c.b+" borderline, "+c.u+" unclear).\n"+lines.join("\n");
+  try{await navigator.clipboard.writeText(t);btn.textContent="Copied";}catch(err){btn.textContent="Copy not allowed here";}
+  setTimeout(()=>btn.textContent="Copy summary",1600);
+});
+render();
+
+const MAN=[
+ ["Inflated self-esteem or grandiosity","Did you feel unusually confident, like you could do anything or had special talents?"],
+ ["Less need for sleep","Were you sleeping a lot less but still felt rested and full of energy?"],
+ ["More talkative or pressured speech","Did people say you were talking more, faster or louder, or that it was hard to get a word in?"],
+ ["Racing thoughts or flight of ideas","Did your thoughts move so fast they were hard to keep up with, jumping from idea to idea?"],
+ ["Distractibility","Were you pulled off track by every little thing around you?"],
+ ["More goal-directed activity or agitation","Did you take on lots of new projects, plans or social calls, or feel too wound up to sit still?"],
+ ["Risky activities","Did you do things that were out of character and caused problems: spending sprees, risky sex, sudden business ideas, reckless driving?"]];
+const BPD=[
+ ["Fear of abandonment","When someone close pulls away, even a little, how panicked does it make you? What do you do to keep them from leaving?"],
+ ["Unstable, intense relationships","Do your relationships swing between feeling like the person is perfect and feeling like they're the worst?"],
+ ["Unstable sense of self","Does your sense of who you are, what you want or what you value change a lot?"],
+ ["Impulsivity in 2 or more areas","Do you act on impulse in ways that hurt you: spending, substances, sex, driving or binge eating?"],
+ ["Recurrent suicidal behavior or self-harm","Have you ever hurt yourself on purpose, or had thoughts or attempts to end your life?"],
+ ["Reactive mood shifts","Do your moods swing hard in response to what's happening, usually for hours rather than days?"],
+ ["Chronic emptiness","Do you often feel empty inside, like something is missing?"],
+ ["Intense or hard-to-control anger","Does your anger feel bigger than the situation, or hard to rein in?"],
+ ["Stress-related paranoia or dissociation","Under stress, do you feel unreal, detached from yourself, or suspicious that people are against you?"]];
+let mode="m"; const k={m:Array(7).fill(false),b:Array(9).fill(false)}; let mood=null, dur=null;
+function kRender(){
+  const m=mode==="m", L=m?MAN:BPD, sel=k[mode], n=sel.filter(Boolean).length;
+  document.getElementById("checks").style.setProperty("--acc",m?"var(--bp)":"var(--bd)");
+  $("tm").setAttribute("aria-selected",m); $("tbp").setAttribute("aria-selected",!m);
+  $("gates").innerHTML=m?`<div class="gate"><b>First, the mood</b><p class="ask" style="margin:2px 0 0">"During that stretch, were you feeling unusually happy, high or hyper, or mostly irritable?"</p><div class="seg">${[["e","Elevated or expansive"],["i","Irritable only"]].map(o=>`<button type="button" data-mood="${o[0]}" aria-pressed="${mood===o[0]}">${o[1]}</button>`).join("")}</div></div>
+<div class="gate"><b>How long, and how much did it disrupt?</b><p class="ask" style="margin:2px 0 0">"How many days in a row did it last? Did it cause problems at work or home, land you in the hospital, or did you hear or believe things others didn't?"</p><div class="seg">${[["h","4 to 6 days, no marked impairment"],["x","1 week or more, or marked impairment, hospitalization or psychosis"]].map(o=>`<button type="button" data-dur="${o[0]}" aria-pressed="${dur===o[0]}">${o[1]}</button>`).join("")}</div></div>`:`<div class="gate"><b>First, the pattern</b><p class="ask" style="margin:2px 0 0">"Is this how things have been for most of your adult life, across different relationships and settings?" BPD traits need a pervasive pattern that began by early adulthood.</p></div>`;
+  $("syms").innerHTML=L.map((x,i)=>`<button type="button" class="sym" data-k="${i}" aria-pressed="${sel[i]}"><span class="box" aria-hidden="true">${sel[i]?"✓":""}</span><span><b>${x[0]}</b><span class="q">"${x[1]}"</span></span></button>`).join("");
+  const need=m?(mood==="i"?4:3):5;
+  $("kc").firstChild.nodeValue=n+" "; $("kof").textContent="of "+L.length;
+  $("kd").innerHTML=L.map((x,i)=>`<i class="${i<n?"on":""}"></i>`).join("");
+  let v,t;
+  if(m){
+    if(!mood){v="Pick the mood first";t="The symptom count depends on it: 3 or more if the mood is elevated or expansive, 4 or more if it's only irritable.";}
+    else if(n<need){v=n+" of "+need+" needed";t="Below the symptom count for a manic or hypomanic episode. Keep asking, and get collateral.";}
+    else if(!dur){v="Symptom count met";t="Now pin down duration and impairment to tell hypomania from mania.";}
+    else if(dur==="h"){v="Fits a hypomanic episode";t="If the change was observable by others and nothing better explains it, this matches hypomania. Confirm against the full DSM-5-TR criteria and rule out substances and medical causes.";}
+    else {v="Fits a manic episode";t="1 week or more, or marked impairment, hospitalization or psychosis, with this symptom count matches mania. Confirm against the full criteria and rule out substances and medical causes.";}
+  } else {
+    if(n<5){v=n+" of 5 needed";t="DSM-5-TR needs 5 or more of these 9, as a pervasive pattern since early adulthood.";}
+    else {v="5 or more traits";t="Meets the trait count. Confirm the pattern is pervasive and long-standing, not limited to mood episodes, and screen for self-harm and suicide risk.";}
+  }
+  $("kv").textContent=v; $("km").textContent=t;
+}
+document.addEventListener("click",e=>{
+  const sy=e.target.closest(".sym"); if(sy){const i=+sy.dataset.k;k[mode][i]=!k[mode][i];kRender();return;}
+  const md=e.target.closest("[data-mood]"); if(md){mood=mood===md.dataset.mood?null:md.dataset.mood;kRender();return;}
+  const du=e.target.closest("[data-dur]"); if(du){dur=dur===du.dataset.dur?null:du.dataset.dur;kRender();return;}
+});
+$("tm").addEventListener("click",()=>{mode="m";kRender();});
+$("tbp").addEventListener("click",()=>{mode="b";kRender();});
+$("kr").addEventListener("click",()=>{k[mode].fill(false);if(mode==="m"){mood=null;dur=null;}kRender();});
+kRender();
+}
+</script>
+</body>
+</html>
