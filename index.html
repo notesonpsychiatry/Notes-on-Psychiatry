@@ -3,43 +3,212 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Notes on Psychiatry</title>
-<meta name="description" content="Clinical cheat sheets and free interactive guides for new grad psych NPs and PAs.">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<title>Notes on Psychiatry · Clinical notes for new grad psych NPs and PAs</title>
+<meta name="description" content="Clinical cheat sheets and interactive guides for new grad psychiatric NPs and PAs, from Cassandra, a psychiatric physician associate (PA-C) with a complex adult panel.">
+<meta property="og:title" content="Notes on Psychiatry">
+<meta property="og:description" content="The clinical toolkit I wish I'd had on day one. For new grad psych NPs and PAs.">
+<meta property="og:image" content="https://notesonpsychiatry.com/assets/gad7-guide.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#2E2A3A;--ivory:#F7F3EC;--lilac:#B3A3CC;--rose:#9E3A5C}
+:root{--ink:#2E2A3A;--ivory:#F7F3EC;--paper:#FBF8F3;--lilac:#B3A3CC;--lil2:#E9E1F3;--mu:#5F566E;--rose:#9E3A5C;--line:#E4DCEC}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--ink);color:var(--ivory);font:17px/1.6 'DM Sans',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:48px 20px}
-main{max-width:620px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px}
-.mark{font-family:'Cormorant Garamond',Georgia,serif;line-height:1}
-.mark small{display:block;font-style:italic;font-size:26px;color:var(--lilac)}
-.mark span{display:block;font-size:clamp(52px,12vw,76px);font-weight:500}
-.rule{width:64px;height:2px;background:var(--lilac)}
-p{margin:0;color:#D9D0E2;max-width:46ch}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;margin-top:6px}
-.card{background:#3A3548;border-radius:18px;padding:18px;text-align:left}
-.card b{display:block;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500;color:#fff;line-height:1.15;margin-bottom:4px}
-.card span{font-size:14px;color:#CFC6DA}
-.btn{display:inline-block;margin-top:8px;background:var(--lilac);color:var(--ink);text-decoration:none;font-weight:600;border-radius:999px;padding:14px 28px;min-height:48px}
-.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.social{font-size:14px;color:#B9AFC6}
-.social a{color:var(--ivory)}
-footer{font-size:12px;color:#9A90A8;margin-top:12px}
-@media (max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(5vw,20px);padding-right:max(5vw,20px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.solid{background:var(--ink);color:var(--ivory)}
+.btn.ghost{background:transparent;color:var(--ink)}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:rgba(251,248,243,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.logo{text-decoration:none;font-family:'Cormorant Garamond',serif;line-height:.95}
+.logo small{display:block;font-style:italic;font-size:15px;color:var(--rose)}
+.logo span{font-size:26px;font-weight:600}
+.menu{display:flex;align-items:center;gap:6px}
+.menu > a{text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:10px}
+.menu > a:hover{background:var(--lil2)}
+.dd{position:relative}
+.dd > button{font:inherit;font-size:15px;font-weight:600;background:var(--lil2);color:var(--ink);border:0;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.dd > button svg{transition:transform .2s}
+.dd > button[aria-expanded=true] svg{transform:rotate(180deg)}
+.panel{position:absolute;right:0;top:calc(100% + 8px);width:min(330px,88vw);background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px rgba(46,42,58,.14);padding:8px;display:none}
+.panel.open{display:block}
+.panel a{display:flex;gap:12px;align-items:flex-start;text-decoration:none;padding:12px;border-radius:12px}
+.panel a:hover{background:var(--lil2)}
+.panel .ic{flex:none;width:38px;height:38px;border-radius:10px;background:#F8E4EA;color:var(--rose);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:15px}
+.panel b{display:block;font-size:15px}
+.panel span.d{display:block;font-size:13px;color:var(--mu);line-height:1.4}
+.panel .soon{padding:10px 12px 6px;font-size:12.5px;color:var(--mu);border-top:1px solid var(--line);margin-top:4px}
+@media (max-width:640px){.menu > a{display:none}}
 </style>
 </head>
 <body>
+
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a class="logo" href="/"><small>notes on</small><span>psychiatry</span></a>
+    <div class="menu">
+      <a href="#about">About</a>
+      <a href="#inside">What you'll find</a>
+      <div class="dd">
+        <button type="button" id="ddBtn" aria-expanded="false" aria-controls="ddPanel">For providers
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div class="panel" id="ddPanel">
+          <a href="https://beacons.ai/notesonpsychiatry"><span class="ic">G7</span><span><b>GAD-7 Guide + Med Quick Reference</b><span class="d">Free · score the GAD-7 live and choose a first medication in minutes</span></span></a>
+          <div class="soon">More guides for psych NPs and PAs coming soon</div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<style>
+.hero{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(40px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
+.kick{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
+.hero h1{font-size:clamp(44px,6.4vw,76px);margin:14px 0 18px}
+.hero h1 i{color:var(--rose)}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mu);max-width:36ch;margin:0 0 26px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.photo{position:relative}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 50%;border-radius:28px;box-shadow:0 24px 50px rgba(46,42,58,.18)}
+.tag{position:absolute;left:-14px;top:22px;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 12px 28px rgba(46,42,58,.14);font-size:14px;line-height:1.35}
+.tag b{display:block;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600}
+@media (max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.tag{left:12px}}
+</style>
 <main>
-  <div class="mark"><small>notes on</small><span>psychiatry</span></div>
-  <div class="rule"></div>
-  <p>Clinical cheat sheets for new grad psych NPs and PAs, from a psych PA with a complex panel.</p>
-  <div class="cards">
-    <div class="card"><b>Free GAD-7 Guide + Med Cheat Sheet</b><span>Live scoring, the follow-up questions it misses, and a first-medication picker.</span></div>
-    <div class="card"><b>Bipolar vs Borderline Guide</b><span>A pattern check and symptom counter for the differential misread most often.</span></div>
+<section class="wrap hero">
+  <div>
+    <div class="kick">For new grad psych NPs and PAs</div>
+    <h1>The clinical toolkit I wish I'd had on <i>day one</i></h1>
+    <p class="lead">Interview skills, diagnostic clarity and psychopharmacology, from a psychiatric PA with a complex adult panel.</p>
+    <div class="ctas">
+      <a class="btn solid" href="https://beacons.ai/notesonpsychiatry">Get the free GAD-7 guide</a>
+      <a class="btn ghost" href="#about">Meet Cassandra</a>
+    </div>
   </div>
-  <a class="btn" href="https://beacons.ai/notesonpsychiatry">Get the free guides</a>
-  <div class="social">Follow along on <a href="https://www.tiktok.com/@notesonpsychiatry">TikTok</a> and <a href="https://www.instagram.com/notesonpsychiatry">Instagram</a></div>
-  <footer>For clinician education only. Not medical advice.</footer>
+  <div class="photo">
+    <img src="/assets/cassandra-desk.jpg" alt="Hands in a mauve sweater typing on a laptop beside a coffee mug that reads Home is where my cat is" width="1200" height="900">
+    <div class="tag"><b>Cassandra, PA-C</b>Psychiatric physician associate</div>
+  </div>
+</section>
+
+<style>
+.about{background:var(--ink);color:var(--ivory);padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,7vw,96px)}
+.about .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px)}
+.about h2{font-size:clamp(38px,5vw,58px)}
+.about h2 i{color:var(--lilac)}
+.about p{color:#DCD3E4;margin:0 0 16px;max-width:60ch}
+.about .k{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--lilac);margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
+.chips span{background:#3A3548;border:1px solid #4A445A;border-radius:999px;padding:7px 14px;font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.facts div{background:#3A3548;border-radius:18px;padding:18px}
+.facts b{display:block;font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:#fff;line-height:1}
+.facts span{font-size:14px;color:#CFC6DA}
+@media (max-width:820px){.about .grid{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="about" id="about">
+  <div class="wrap grid">
+    <div>
+      <div class="k">About me</div>
+      <h2>Hi, I'm Cassandra. <i>Welcome to my notes.</i></h2>
+      <div class="facts">
+        <div><b>2023</b><span>Master's as a physician associate</span></div>
+        <div><b>1 year</b><span>Postgraduate psychiatry fellowship</span></div>
+        <div><b>30+ years</b><span>My supervising physician's experience</span></div>
+      </div>
+    </div>
+    <div>
+      <p>I'm a psychiatric physician associate (PA-C). After earning my master's in 2023, I completed a one-year postgraduate psychiatry fellowship so I could learn as much as possible, in as many settings as possible:</p>
+      <div class="chips"><span>Adult inpatient psychiatry</span><span>Adult outpatient psychiatry</span><span>Consult-liaison psychiatry</span><span>Correctional psychiatry</span><span>Emergency crisis care</span><span>Addiction medicine and dual diagnosis</span></div>
+      <p>I trained in dual diagnosis care on an inpatient withdrawal service and in an outpatient addiction clinic, where my love for psychiatry and addiction medicine came together.</p>
+      <p>Today I practice general adult psychiatry and care for many of our most complex patients alongside my supervising physician. My panel includes people living with schizophrenia and bipolar spectrum illness, patients on mental health court commitments and in group homes, and older adults with dementia-related psychosis and Parkinson's disease.</p>
+      <p>My clinical interests are mood disorders, psychotic disorders and substance use disorders.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.why{padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(24px,4vw,48px);text-align:center}
+.why h2{font-size:clamp(34px,4.6vw,52px);max-width:22ch;margin:0 auto 14px}
+.why p{color:var(--mu);max-width:58ch;margin:0 auto}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-top:28px;padding-bottom:clamp(48px,7vw,96px)}
+.pill{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 22px}
+.pill .n{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--rose)}
+.pill h3{font-size:26px;margin:6px 0 8px}
+.pill p{margin:0;font-size:15px;color:var(--mu)}
+@media (max-width:900px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.pillars{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap why" id="inside">
+  <h2>Why I started Notes on Psychiatry</h2>
+  <p>I started my career as a new grad with very complex patients and treated my first year like a residency. These are the notes I wish someone had handed me: clear, practical references for the interview, the diagnosis and the medication decision, built for new psych NPs and PAs.</p>
+</section>
+<section class="wrap pillars" aria-label="What you'll find here">
+  <div class="pill"><span class="n">01</span><h3>The clinical interview</h3><p>The questions I ask and what I'm listening for.</p></div>
+  <div class="pill"><span class="n">02</span><h3>Diagnostic clarity</h3><p>Criteria, differentials and the rule-outs to check first.</p></div>
+  <div class="pill"><span class="n">03</span><h3>Psychopharmacology</h3><p>How I choose a first medication, and what to do next.</p></div>
+  <div class="pill"><span class="n">04</span><h3>Therapy basics</h3><p>Practical techniques from a psychiatry point of view.</p></div>
+</section>
+
+<style>
+.free{background:var(--lil2);padding-top:clamp(44px,6vw,80px);padding-bottom:clamp(44px,6vw,80px)}
+.free .grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,56px);align-items:center}
+.free img{display:block;width:100%;border-radius:24px;box-shadow:0 20px 44px rgba(46,42,58,.16)}
+.free h2{font-size:clamp(36px,4.8vw,54px);margin:10px 0 14px}
+.free ul{padding-left:20px;margin:0 0 24px;color:var(--mu)}
+.free li{margin-bottom:6px}
+@media (max-width:820px){.free .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="free">
+  <div class="wrap grid">
+    <img src="/assets/gad7-guide.jpg" alt="The free interactive GAD-7 guide shown on two phones" width="900" height="900" loading="lazy">
+    <div>
+      <div class="kick">Free for providers</div>
+      <h2>GAD-7 Guide + Med Quick Reference</h2>
+      <ul>
+        <li>Score the GAD-7 live and see the severity band</li>
+        <li>Ask the follow-up questions the screener misses</li>
+        <li>Tap your patient's details and see where to start, with FDA status for each option</li>
+      </ul>
+      <a class="btn solid" href="https://beacons.ai/notesonpsychiatry">Get it free</a>
+    </div>
+  </div>
+</section>
 </main>
+
+<style>
+footer{background:var(--ink);color:#CFC6DA;padding-top:44px;padding-bottom:44px;font-size:14px}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:center}
+footer .logo{color:var(--ivory)}
+footer .logo small{color:var(--lilac)}
+footer nav a{color:var(--ivory);margin-left:16px}
+footer p{margin:18px 0 0;max-width:80ch;font-size:13px;color:#A69DB3}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <a class="logo" href="/"><small>notes on</small><span>psychiatry</span></a>
+      <nav aria-label="Social"><a href="https://www.tiktok.com/@notesonpsychiatry">TikTok</a><a href="https://www.instagram.com/notesonpsychiatry">Instagram</a></nav>
+    </div>
+    <p>For clinician education only. Not medical advice, and not a substitute for clinical judgment. Content reflects my own clinical experience and doesn't represent any employer.</p>
+  </div>
+</footer>
+
+<script>
+{
+const b=document.getElementById('ddBtn'), p=document.getElementById('ddPanel');
+const set=o=>{b.setAttribute('aria-expanded',o);p.classList.toggle('open',o);};
+b.addEventListener('click',e=>{e.stopPropagation();set(b.getAttribute('aria-expanded')!=='true');});
+document.addEventListener('click',e=>{if(!p.contains(e.target))set(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){set(false);b.focus();}});
+}
+</script>
 </body>
 </html>
