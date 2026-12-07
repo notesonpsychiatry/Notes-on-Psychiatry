@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSRI Taper and Switch Guide</title>
+<meta name="description" content="Free SSRI taper and switch planner for new grad psych NPs and PAs: tablet-based taper schedules, switch plans, and withdrawal vs relapse.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, practical colleague; a pocket planner for one of the most asked-about tasks.
+   IDEA: simple tablet steps, slowed down when the patient needs it.
+   PICTURE: a step chart of the dose coming down over the weeks.
+   COLOUR and TYPE: psychopharmacology blues; Instrument Serif + DM Sans, matching the other guides. */
+:root{color-scheme:light dark;--bg:light-dark(#F5F8FC,#151B26);--card:light-dark(#FFFFFF,#1E2633);--ink:light-dark(#1F2F4A,#EEF2F8);--mu:light-dark(#566683,#AAB6CA);--ac:light-dark(#34558A,#9DB8E3);--ac2:light-dark(#4A6FA5,#7E9FD3);--pale:light-dark(#D9E4EF,#26324A);--line:light-dark(#DCE5F0,#2F3A4E);--warn:light-dark(#8C2C50,#E792B6);--warnbg:light-dark(#F8E4EC,#3A2530)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;margin:0;line-height:1.08;text-wrap:balance}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.top{padding-top:28px}
+.brand{font-family:'Instrument Serif',serif;font-style:italic;font-size:20px;color:var(--ac)}
+.pill{display:inline-block;margin-left:10px;background:var(--pale);color:var(--ac);border-radius:999px;padding:2px 10px;font:600 11.5px 'DM Sans';letter-spacing:.06em;vertical-align:3px}
+.top h1{font-size:clamp(36px,6vw,54px);margin:10px 0}
+.top h1 i{color:var(--ac)}
+.lead{color:var(--mu);max-width:64ch;margin:0}
+.idea{margin-top:18px;background:var(--pale);border-radius:16px;padding:14px 16px;max-width:780px}
+.idea>b{display:block;font-size:14px}
+.idea p{margin:2px 0 0}
+
+.tabs{display:flex;gap:6px;margin:26px 0 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;width:max-content;max-width:100%}
+.tab{border:0;background:transparent;border-radius:10px;padding:10px 18px;font-weight:600;color:var(--mu)}
+.tab[aria-selected=true]{background:var(--ac);color:#fff}
+.panel[hidden]{display:none}
+.grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h3{font-family:'DM Sans';font-weight:700;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ac);margin-bottom:12px}
+label.f{display:block;font-size:13.5px;font-weight:600;margin:12px 0 5px}
+label.f:first-of-type{margin-top:0}
+select{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);padding:8px 10px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}
+.seg button{min-height:42px;border:1.5px solid var(--line);background:transparent;border-radius:10px;font-size:13px;line-height:1.2;padding:6px}
+.seg button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.hint{font-size:12.5px;color:var(--mu);margin:5px 0 0}
+.risk{margin-top:14px;border-radius:14px;padding:12px 14px;background:var(--pale)}
+.risk .lv{font-family:'Instrument Serif';font-size:26px;line-height:1}
+.risk .sc{font-size:12.5px;color:var(--mu)}
+.risk p{margin:6px 0 0;font-size:13.5px}
+.risk ul.why{margin:6px 0 0;padding-left:18px;font-size:13px}.risk ul.why li{margin:2px 0}
+
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--pale);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-family:'Instrument Serif';font-weight:400;font-size:28px;line-height:1.05}
+.stat span{font-size:12.5px;color:var(--mu)}
+.chart{margin:4px 0 6px}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mu)}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:4px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);font-weight:700;padding:8px 8px;border-bottom:1.5px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.zero td{color:var(--ac);font-weight:600}
+.how{color:var(--mu);font-size:13px}
+.tablewrap{overflow-x:auto;margin-top:10px}
+.note{margin-top:12px;font-size:13.5px;border-left:3px solid var(--ac2);padding:2px 0 2px 12px;color:var(--ink)}
+.note.w{border-color:var(--warn)}
+.note b{color:var(--ac)}
+.note.w b{color:var(--warn)}
+
+.plan h2{font-size:30px;margin-bottom:4px}
+.plan .why{color:var(--mu);margin:0 0 12px;font-size:14.5px}
+.steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.steps .k{width:30px;height:30px;border-radius:15px;background:var(--pale);color:var(--ac);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.alt{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.alt h3{margin-bottom:6px}
+
+.ref{padding-top:34px}
+.ref>h2{font-size:clamp(30px,4.5vw,40px);margin-bottom:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.vs td:first-child{font-weight:600;width:24%}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:4px 0;font-size:14.5px}
+.finish{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:4px}
+.finish div{background:var(--pale);border-radius:12px;padding:8px 6px;text-align:center;font-size:12px;line-height:1.25}
+.finish b{display:block;font-family:'Instrument Serif';font-weight:400;font-size:26px;color:var(--ac);line-height:1}
+.foot{padding-top:26px;padding-bottom:40px;color:var(--mu);font-size:13px}
+.foot p{margin:6px 0;max-width:90ch}
+@media (max-width:820px){.grid,.two{grid-template-columns:1fr}.sum{grid-template-columns:repeat(3,minmax(0,1fr))}.finish{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{.tabs,.ctrl{display:none}.panel[hidden]{display:block}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <div class="brand">notes on psychiatry <span class="pill">PSYCHOPHARMACOLOGY · SSRIs</span></div>
+  <h1>Tapering off or switching an SSRI, <i>step by step</i></h1>
+  <p class="lead">Pick the SSRI, the dose and the patient's withdrawal risk. The guide builds a tablet-based taper schedule, or lays out a switch plan for moving to another SSRI. A free planner for new grad psych NPs and PAs.</p>
+  <div class="idea"><b>The one idea to hold onto</b><p>Start with simple tablet steps every 2–4 weeks and let the patient set the pace. If a step brings withdrawal symptoms, go back to the last dose, hold, then take <b>smaller steps</b>.</p></div>
+</header>
+
+<main class="wrap">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t-taper" aria-selected="true" aria-controls="p-taper">Taper off</button>
+    <button class="tab" role="tab" id="t-switch" aria-selected="false" aria-controls="p-switch">Switch SSRIs</button>
+  </div>
+
+  <!-- TAPER -->
+  <section class="panel" id="p-taper" role="tabpanel" aria-labelledby="t-taper">
+    <div class="grid">
+      <div class="card ctrl">
+        <h3>The patient</h3>
+        <label class="f" for="drug">SSRI</label>
+        <select id="drug"></select>
+        <label class="f" for="dose">Current daily dose</label>
+        <select id="dose"></select>
+        <label class="f">Time on the medication</label>
+        <div class="seg" id="dur"></div>
+        <label class="f">Past withdrawal symptoms (stopping, missed doses or a switch)</label>
+        <div class="seg" id="past"></div>
+        <div class="risk" id="risk"></div>
+        <label class="f">Method</label>
+        <div class="seg" id="method"></div>
+        <p class="hint" id="mhint"></p>
+
+        <label class="f">Weeks between steps</label>
+        <div class="seg" id="intv"></div>
+      </div>
+      <div class="card">
+        <h3>Suggested schedule</h3>
+        <div class="sum" id="sum"></div>
+        <div class="chart" id="chart" role="img" aria-label="Daily dose at each step of the taper"></div>
+        <div class="tablewrap"><table id="tbl"></table></div>
+        <div id="tnotes"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SWITCH -->
+  <section class="panel" id="p-switch" role="tabpanel" aria-labelledby="t-switch" hidden>
+    <div class="grid">
+      <div class="card ctrl">
+        <h3>The switch</h3>
+        <label class="f" for="sfrom">From</label>
+        <select id="sfrom"></select>
+        <label class="f" for="sdose">Current daily dose</label>
+        <select id="sdose"></select>
+        <label class="f" for="sto">To</label>
+        <select id="sto"></select>
+        <p class="hint">Switching to or from an MAOI, SNRI or other class follows different washouts and is outside this tool.</p>
+      </div>
+      <div class="card plan" id="plan"></div>
+    </div>
+  </section>
+
+  <!-- REFERENCE -->
+  <section class="ref">
+    <h2>Withdrawal or relapse?</h2>
+    <div class="two">
+      <div class="card">
+        <h3>How to tell them apart</h3>
+        <table class="vs">
+          <tr><th></th><th>Withdrawal</th><th>Relapse</th></tr>
+          <tr><td>Onset</td><td>Usually 2–4 days after a cut or missed dose (can be later with fluoxetine)</td><td>Rare in the first weeks; builds gradually over weeks to months</td></tr>
+          <tr><td>Symptoms</td><td>New, often physical: FINISH symptoms, plus irritability and emotional swings</td><td>Mood-centered and familiar: matches their past episodes</td></tr>
+          <tr><td>Most telling</td><td>Brain zaps, dizziness or vertigo, tinnitus</td><td>Their usual illness pattern coming back</td></tr>
+          <tr><td>Course</td><td>Often settles in 1–2 weeks; some have severe or prolonged symptoms for weeks to months</td><td>Persists or worsens without treatment</td></tr>
+          <tr><td>Back to the last dose</td><td>Eases within hours to days</td><td>Takes weeks, like the first response</td></tr>
+        </table>
+        <p class="note"><b>Still unclear?</b> Treat it as withdrawal first: pause the taper or step back up, then go slower. Withdrawal can include low mood and anxiety, so neither feature alone is definitive.</p>
+      </div>
+      <div class="card">
+        <h3>Common withdrawal symptoms: FINISH</h3>
+        <div class="finish">
+          <div><b>F</b>Flu-like</div><div><b>I</b>Insomnia</div><div><b>N</b>Nausea</div><div><b>I</b>Imbalance</div><div><b>S</b>Sensory ("zaps")</div><div><b>H</b>Hyperarousal</div>
+        </div>
+        <h3 style="margin-top:16px">If withdrawal shows up</h3>
+        <ul>
+          <li>Go back to the last dose they tolerated and hold until they feel steady, usually 1–2 weeks.</li>
+          <li>Restart with smaller steps, a longer interval, or both.</li>
+          <li>Never go faster than one step a week, even when it feels easy.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Before you start a taper</h3>
+        <ul>
+          <li>Confirm they've actually been taking it as prescribed.</li>
+          <li>Plan it with them: timing, pace and what they'll do if symptoms come back.</li>
+          <li>Aim for a stable remission and a calmer stretch of life, not a stressful season.</li>
+          <li>Three or more lifetime depressive episodes usually favors staying on long-term treatment.</li>
+          <li>Therapy during the taper, such as CBT, may help lower relapse risk.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Small doses in practice</h3>
+        <ul>
+          <li>Most steps use whole or half tablets. If a patient needs a dose in between, US liquids exist for sertraline, fluoxetine, citalopram, escitalopram and paroxetine (not fluvoxamine).</li>
+          
+          <li>Avoid every-other-day dosing to taper short half-life SSRIs. Blood levels swing too much.</li>
+          <li>Fluoxetine capsules can't be split; use 10 mg tablets or the liquid.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p><b>For clinician education only.</b> Schedules are a starting point, not a prescription. Adjust to how the patient tolerates each step, and confirm no contraindications or drug interactions with the patient's individual history.</p>
+  <p>Sources: Horowitz MA, Taylor D. The Maudsley Deprescribing Guidelines (2024) · Horowitz MA et al. Estimating risk of antidepressant withdrawal. CNS Drugs 2023 · Vinkers CH et al. Discontinuation of psychotropic medication. Mol Psychiatry 2024 (risk tiers adapted from clinical practice) · Taylor D et al. The Maudsley Prescribing Guidelines in Psychiatry, 13th ed. · Kovich H et al. Pharmacologic treatment of depression. Am Fam Physician 2023 · Goldberg JF et al. ASCP deprescribing consensus. JAMA Netw Open 2026 · NHS Specialist Pharmacy Service, switching strategies · FDA labels.</p>
+  <p>© Notes on Psychiatry</p>
+</footer>
+
+<script>
+// Occupancy model: occ = E*d/(d+K), fitted to published PET-derived SERT occupancy values.
+const DRUGS={
+ sertraline:{n:'Sertraline',E:92.3,K:8.04,doses:[25,50,75,100,150,200],std:50,tabs:[25,50,100],half:12.5,liq:20,liqtxt:'20 mg/mL concentrate',max:200,hl:'~26 h',risk:0},
+ escitalopram:{n:'Escitalopram',E:89.1,K:2.66,doses:[5,10,15,20],std:10,tabs:[5,10,20],half:2.5,liq:1,liqtxt:'5 mg/5 mL solution',stdFloor:10,max:20,hl:'~27–32 h',risk:0},
+ citalopram:{n:'Citalopram',E:84.8,K:2.55,doses:[10,20,30,40],std:20,tabs:[10,20,40],half:5,liq:2,liqtxt:'10 mg/5 mL solution',max:40,hl:'~35 h',risk:0},
+ paroxetine:{n:'Paroxetine',E:96.3,K:5.38,doses:[10,20,30,40,50,60],std:20,tabs:[10,20,30,40],half:5,liq:2,liqtxt:'10 mg/5 mL suspension',max:60,hl:'~21 h',risk:2},
+ fluoxetine:{n:'Fluoxetine',E:85.8,K:1.86,doses:[10,20,40,60,80],std:20,tabs:[10,20,40],half:5,liq:4,liqtxt:'20 mg/5 mL solution',unit:'capsule',max:80,hl:'4–6 days (metabolite 4–16)',risk:0},
+ fluvoxamine:{n:'Fluvoxamine',E:95.5,K:16.97,doses:[50,100,150,200,250,300],std:100,tabs:[25,50,100],half:12.5,liq:0,liqtxt:'',max:300,hl:'~15 h',risk:0}
+};
+const occ=(d,k)=>k.E*d/(d+k.K), doseAt=(o,k)=>k.K*o/(k.E-o);
+const $=id=>document.getElementById(id);
+const fmt=x=>x>=10?Math.round(x).toString():x>=2?(Math.round(x*2)/2).toString():(Math.round(x*10)/10).toString();
+
+function seg(el,opts,val,cb){el.innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',v===val);b.onclick=()=>{[...el.children].forEach(c=>c.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');cb(v)};el.appendChild(b)})}
+function fillSel(el,items,val){el.innerHTML=items.map(([v,t])=>`<option value="${v}"${v==val?' selected':''}>${t}</option>`).join('')}
+
+const S={drug:'sertraline',dose:100,dur:2,past:0,speed:null,intv:4,method:'std'};
+
+// practical dose: tablet combo if close, else liquid
+function practical(ideal,k){
+  const t=Math.round(ideal/k.half)*k.half;
+  if(t>0 && Math.abs(t-ideal)/ideal<=0.15) return {d:t,how:tabHow(t,k)};
+  if(!k.liq){const d=+fmt(ideal);return {d,how:'compounded liquid'}}
+  const d=+fmt(ideal), ml=d/k.liq;
+  const mls=ml<1?(Math.round(ml*100)/100):(Math.round(ml*10)/10);
+  return {d,how:`${mls} mL of ${k.liqtxt}`+(ml<0.2?' (ask for a dilution)':'')};
+}
+function tabHow(d,k){
+  const tabs=[...k.tabs].sort((a,b)=>b-a);let r=d,parts=[];
+  for(const t of tabs){const c=Math.floor(r/t+1e-9);if(c){parts.push(`${c} × ${t} mg`);r-=c*t}}
+  if(r>1e-9){const sm=Math.min(...k.tabs);parts.push(`½ × ${sm} mg`);r-=sm/2}
+  const u=(k.unit&&r>-1e-9&&!parts.some(p=>p.startsWith('½')))?k.unit:'tablet';return parts.join(' + ')+' '+u+(parts.length>1||/[2-9] ×/.test(parts[0])?'s':'');
+}
+// Practical tiers adapted from Horowitz et al. (2023) and Vinkers et al. (2024), set to clinical practice.
+function tier(){
+  const k=DRUGS[S.drug],why=[];let lv='Low';
+  const up=l=>{const o=['Low','Medium','High'];if(o.indexOf(l)>o.indexOf(lv))lv=l};
+  if(S.past>=2){up('High');why.push('Severe withdrawal on a past attempt, switch or missed doses')}
+  else if(S.past===1){up('Medium');why.push('Mild withdrawal in the past')}
+  if(S.drug==='fluoxetine'){
+    if(S.dose>40){up('Medium');why.push('Fluoxetine above 40 mg')}
+    else why.push('Fluoxetine 40 mg or less: its long half-life acts like a built-in taper');
+    if(lv==='High'){lv='Medium'}
+  } else if(S.drug==='paroxetine'){
+    if(S.dur===0&&S.past===0){up('Medium');why.push('Paroxetine, though used under 6 months')}
+    else{up('High');why.push('Paroxetine: the highest withdrawal risk of the SSRIs')}
+  } else {
+    const long=S.dur>=2, above=S.dose>k.std;
+    if(long&&above){up('Medium');why.push(`Over a year on it, above the usual ${k.std} mg dose`)}
+    else if(!long&&S.past===0) why.push('Used for under a year with no past withdrawal');
+    else if(!above&&S.past===0) why.push(`At or below the usual ${k.std} mg dose with no past withdrawal`);
+  }
+  if(!why.length) why.push('No added risk factors');
+  return [lv,why];
+}
+
+function buildSimple(){
+  const k=DRUGS[S.drug],lo=(S.method==='std'&&k.stdFloor&&S.dose>k.stdFloor&&k.stdFloor)||Math.min(...k.tabs),small=Math.min(...k.tabs),rows=[{d:S.dose,how:tabHow(S.dose,k),o:occ(S.dose,k)}];
+  let d=S.dose;
+  while(d>lo){
+    let n=S.method==='std'?Math.max(lo,(S.drug==='sertraline'&&d>100)?d-50:(S.drug==='fluoxetine'&&d>20)?d-20:Math.round(d/2/k.half)*k.half):Math.max(lo,d-small);
+    if(n>=d) n=lo;
+    d=n;rows.push({d,how:tabHow(d,k),o:occ(d,k)});
+  }
+  if(S.method==='gentle'&&k.half<d){const h=k.half;rows.push({d:h,how:tabHow(h,k),o:occ(h,k)})}
+  rows.push({d:0,how:'Stop',o:0});return rows;
+}
+function buildTaper(){return buildSimple()}
+
+function renderTaper(){
+  const k=DRUGS[S.drug];
+  fillSel($('drug'),Object.entries(DRUGS).map(([v,x])=>[v,x.n]),S.drug);
+  if(!k.doses.includes(S.dose)) S.dose=k.std;
+  fillSel($('dose'),k.doses.map(d=>[d,d+' mg']),S.dose);
+  const [lv,why]=tier();
+  $('risk').innerHTML=`<div class="sc">Withdrawal risk</div><div class="lv">${lv}</div><ul class="why">${why.map(w=>`<li>${w}</li>`).join('')}</ul><p>${lv==='Low'?'The standard taper is usually well tolerated.':lv==='Medium'?'Start with the standard taper and adjust to how the first two steps go.':'Consider the Gentler option with 4 weeks between steps.'}</p>`;
+  seg($('method'),[['std','Standard'],['gentle','Gentler']],S.method,v=>{S.method=v;S._auto=false;renderTaper()});
+  const lo=(S.method==='std'&&k.stdFloor&&S.dose>k.stdFloor&&k.stdFloor)||Math.min(...k.tabs);
+  $('mhint').innerHTML=S.method==='std'?`${S.drug==='sertraline'?'Lower by 50 mg down to 100 mg, then halve':S.drug==='fluoxetine'?'Lower by 20 mg down to 20 mg, then halve':'Halve the dose each step'} down to ${lo} mg, then stop. If they're doing well, steps can be every 2 weeks.`:S.method==='gentle'?`Lower by ${lo} mg each step, then take a half-tablet step (${k.half} mg) before stopping. A good fallback when withdrawal symptoms show up on the standard taper.`:'';
+  if(S.method==='std'&&lv==='High') $('mhint').innerHTML+=' <b>With a '+lv.toLowerCase()+' risk score, consider the Gentler option.</b>';
+  const rows=buildTaper(),n=rows.length-1,wks=(n-1)*S.intv;
+  const mo=wks/4.35;
+  $('sum').innerHTML=`<div class="stat"><b>${n}</b><span>steps</span></div><div class="stat"><b>${wks} wk</b><span>about ${mo<1.5?Math.round(wks)+' weeks':Math.round(mo)+' months'}</span></div><div class="stat"><b>${fmt(rows[n-1].d)} mg</b><span>last dose before stopping</span></div>`;
+  $('tbl').innerHTML=`<tr><th>Step</th><th>Weeks</th><th>Daily dose</th><th>How to give it</th></tr>`+rows.map((r,i)=>{
+    const w0=(i-1)*S.intv; const wk=i===0?'—':i===n?`From wk ${w0}`:`${w0}–${w0+S.intv}`;
+    return `<tr class="${r.d===0?'zero':''}"><td class="n">${i===0?'Current':i===n?'Stop':i}</td><td class="n">${wk}</td><td class="n">${r.d===0?'0 mg':(/tablet|capsule/.test(r.how)?r.d:fmt(r.d))+' mg'}</td><td class="how">${r.how}</td></tr>`}).join('');
+  drawChart(rows,k);
+  let notes=[];
+  if(S.drug==='fluoxetine'){notes.push(['','<b>Clinician tip:</b> fluoxetine can often come down faster because of its long half-life. I cut by 20 mg every 2–4 weeks (80 → 60 → 40 → 20), then 10 mg if needed, then stop.']);notes.push(['','The 10 mg step is optional: many patients can stop directly from 20 mg. Because it clears slowly, withdrawal can show up 1–3 weeks after a cut, so ask about symptoms at the next visit too.'])}
+  if(S.drug==='paroxetine') notes.push(['w','Paroxetine carries the highest withdrawal risk of the SSRIs. Go slowly below 10 mg, where each milligram matters most.']);
+  if(S.drug==='fluvoxamine') notes.push(['w','As fluvoxamine comes down, levels of interacting medicines (clozapine, theophylline, warfarin, caffeine) will fall. Recheck them.']);
+  if(S.drug==='sertraline'&&true) notes.push(['','<b>Clinician tip:</b> I go 200 → 150 → 100 → 50 → 25 mg, then stop, about every 4 weeks as tolerated. If a step is too much, I drop by 25 mg instead (150 → 125, for example), which is the Gentler option. If they tolerate it well, steps can be every 2 weeks.']);
+  if(S.drug==='escitalopram'&&true) notes.push(['','<b>Clinician tip:</b> from 20 mg I go down to 10 mg for 4 weeks, and then I can often stop. From 10 mg, I go to 5 mg for 4 weeks and stop, or sometimes stop right away. For sensitive patients I go from 20 to 15 mg and then lower by 5 mg a month until it\'s stopped.']);
+  if(true) notes.push(['w','The last step, from the lowest dose to zero, is where symptoms most often show up. If they do, go back to the last dose, hold until steady, then try a half-tablet step before stopping.']);
+  notes.push(['','<b>Step timing:</b> every 2–4 weeks is typical. Move to the next step only once the patient feels steady on the current one, and never faster than weekly.']);
+  $('tnotes').innerHTML=notes.map(([c,t])=>`<p class="note ${c}">${t}</p>`).join('');
+}
+
+function drawChart(rows,k){
+  const W=640,H=200,L=48,R=12,T=14,B=30,n=rows.length,mx=S.dose;
+  const tw=Math.max(1,(n-2)*S.intv),wk=i=>Math.max(0,i-1)*S.intv,x=i=>L+(W-L-R)*wk(i)/tw,y=d=>T+(H-T-B)*(1-d/mx);
+  let g='';
+  [0,.25,.5,.75,1].forEach(f=>{const v=mx*f;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mu)">${+v.toFixed(1)} mg</text>`});
+  for(let i=1;i<n;i++){g+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="11" fill="var(--mu)">${wk(i)}${i===n-1?' wk':''}</text>`}
+  const p=rows.map((r,i)=>i===0?`M${x(0)} ${y(r.d)}`:`H${x(i)} V${y(r.d)}`).join(' ');
+  $('chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}<path d="${p}" fill="none" stroke="var(--ac)" stroke-width="3"/>${rows.slice(1).map((r,i)=>`<circle cx="${x(i+1)}" cy="${y(r.d)}" r="4" fill="var(--ac)"/><text x="${i===n-2?x(i+1)-6:x(i+1)+6}" text-anchor="${i===n-2?'end':'start'}" y="${y(r.d)-6}" font-size="11.5" font-weight="600" fill="var(--ac)">${r.d?r.d+' mg':'stop'}</text>`).join('')}</svg>`;
+}
+
+// SWITCH
+const SW={from:'sertraline',dose:100,to:'escitalopram'};
+function tabRound(d,k){return Math.max(k.half,Math.round(d/k.half)*k.half)}
+function renderSwitch(){
+  const opts=Object.entries(DRUGS).map(([v,x])=>[v,x.n]);
+  fillSel($('sfrom'),opts,SW.from);
+  const f=DRUGS[SW.from];if(!f.doses.includes(SW.dose))SW.dose=f.std;
+  fillSel($('sdose'),f.doses.map(d=>[d,d+' mg']),SW.dose);
+  if(SW.to===SW.from) SW.to=Object.keys(DRUGS).find(x=>x!==SW.from);
+  fillSel($('sto'),opts.filter(([v])=>v!==SW.from),SW.to);
+  const t=DRUGS[SW.to],F=f.n.toLowerCase(),T=t.n.toLowerCase(),d=SW.dose;
+  const high=d>f.std;
+  let title,why,steps=[],notes=[],alt='';
+  if(SW.from==='fluoxetine'){
+    title='Stop, wait, then start low';
+    why='Fluoxetine and norfluoxetine linger for weeks, so a short gap avoids stacking two SSRIs, and the lingering fluoxetine eases withdrawal during the gap.';
+    if(d>20) steps.push(`Lower fluoxetine to 20 mg over about 2 weeks.`);
+    steps.push(`Stop fluoxetine.`);
+    steps.push(`Wait 4–7 days.`);
+    const lo=SW.to==='fluvoxamine'?50:tabRound(t.std/2,t);
+    steps.push(`Start ${T} at a low dose, about ${lo} mg${SW.to==='fluvoxamine'?' at bedtime':''}, and increase slowly toward ${t.std} mg or more as needed.`);
+    notes.push(['w','Fluoxetine still inhibits CYP2D6 for up to about 5 weeks after the last dose. Expect higher levels of 2D6 substrates (paroxetine included), and watch for serotonergic side effects as the new drug goes up.']);
+  } else if((SW.from==='citalopram'&&SW.to==='escitalopram')||(SW.from==='escitalopram'&&SW.to==='citalopram')){
+    const eq=SW.to==='escitalopram'?Math.min(20,d/2):Math.min(40,d*2);
+    title='Direct switch at the equivalent dose';
+    why='Escitalopram is the active half of citalopram, so about half the citalopram dose in milligrams gives a similar effect.';
+    steps.push(`Take the last dose of ${F} ${d} mg.`);
+    steps.push(`Start ${T} ${eq} mg the next day.`);
+    if(SW.to==='citalopram'&&eq>20) notes.push(['w','Citalopram is capped at 40 mg, and at 20 mg for patients over 60, with hepatic impairment, or who are CYP2C19 poor metabolizers or on a 2C19 inhibitor. Check QTc risk factors.']);
+  } else {
+    title='Direct switch';
+    why='Two SSRIs act on the same target, so the new one usually covers withdrawal from the old one. No overlap is needed.';
+    if(high) steps.push(`If ${F} is above its usual dose, you can lower it toward ${f.std} mg over 1–2 weeks first, or switch straight from the current dose.`);
+    steps.push(`Take the last dose of ${F}.`);
+    steps.push(`Start ${T} at its usual dose, ${t.std} mg${SW.to==='fluvoxamine'?' (start at 50 mg at bedtime, then raise by 50 mg every 4–7 days)':''}, the next day.`);
+    steps.push(`Titrate ${T} as needed over the following weeks${high?', since the old dose was higher than usual':''}.`);
+    // cross-taper alternative
+    const fr=[.75,.5,.25,0].map(p=>p?tabRound(d*p,f):0);
+    for(let i=1;i<fr.length;i++) if(fr[i]>=fr[i-1]&&fr[i]) fr[i]=Math.max(0,fr[i-1]-f.half);
+    const tl=SW.to==='fluvoxamine'?[50,50,100,100]:[tabRound(t.std/2,t),t.std,t.std,t.std];
+    alt=`<div class="alt"><h3>Or cross-taper over about 4 weeks</h3><p class="why">For patients who had rough withdrawal before or prefer a gentler change. Watch for serotonergic side effects during the overlap.</p><div class="tablewrap"><table><tr><th></th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th></tr><tr><td><b>${f.n}</b> (now ${d} mg)</td>${fr.map(v=>`<td class="n">${v?fmt(v)+' mg':'Stop'}</td>`).join('')}</tr><tr><td><b>${t.n}</b></td>${tl.map(v=>`<td class="n">${fmt(v)} mg</td>`).join('')}</tr></table></div></div>`;
+    if(SW.from==='paroxetine') notes.push(['w','Paroxetine has the most withdrawal of the SSRIs. If symptoms appear after the switch, a cross-taper or a short paroxetine taper is reasonable.']);
+    if(SW.to==='fluoxetine'&&SW.from==='paroxetine') notes.push(['w','Fluoxetine inhibits CYP2D6, which clears paroxetine. In a cross-taper, paroxetine levels can rise, so a direct switch is usually simpler.']);
+  }
+  if(SW.from==='fluvoxamine') notes.push(['w','As fluvoxamine leaves, its CYP1A2, 2C19 and 3A4 inhibition wears off over several days. Recheck doses of clozapine, theophylline, warfarin and similar drugs.']);
+  if(SW.to==='fluvoxamine') notes.push(['w','Fluvoxamine inhibits CYP2C19, which raises citalopram, escitalopram and sertraline levels during any overlap. Review the full medication list before starting it.']);
+  if(SW.to==='citalopram'&&SW.from!=='escitalopram') notes.push(['','Citalopram: max 40 mg, or 20 mg for patients over 60, with hepatic impairment, or CYP2C19 poor metabolizers. Review QTc risk factors.']);
+  notes.push(['','Withdrawal symptoms in the first week after the switch usually point to the old drug leaving, not the new one failing.']);
+  $('plan').innerHTML=`<h3>Suggested plan</h3><h2>${title}</h2><p class="why">${why}</p><ol class="steps">${steps.map((s,i)=>`<li><span class="k">${i+1}</span><span>${s}</span></li>`).join('')}</ol>${alt}${notes.map(([c,x])=>`<p class="note ${c}">${x}</p>`).join('')}`;
+}
+
+// wire up
+$('drug').onchange=e=>{S.drug=e.target.value;S.dose=DRUGS[S.drug].std;S._auto=true;S.intv=S.drug==='fluoxetine'?2:4;intvSeg();renderTaper()};
+$('dose').onchange=e=>{S.dose=+e.target.value;S._auto=true;renderTaper()};
+seg($('dur'),[[0,'Under 6 mo'],[1,'6–12 mo'],[2,'1–3 yr'],[3,'Over 3 yr']],S.dur,v=>{S.dur=v;S._auto=true;renderTaper()});
+seg($('past'),[[0,'None or unknown'],[1,'Mild'],[2,'Severe'],[3,'Very severe']],S.past,v=>{S.past=v;S._auto=true;renderTaper()});
+function intvSeg(){seg($('intv'),[[1,'1 week'],[2,'2 weeks'],[3,'3 weeks'],[4,'4 weeks']],S.intv,v=>{S.intv=v;renderTaper()})}intvSeg();
+$('sfrom').onchange=e=>{SW.from=e.target.value;SW.dose=DRUGS[SW.from].std;renderSwitch()};
+$('sdose').onchange=e=>{SW.dose=+e.target.value;renderSwitch()};
+$('sto').onchange=e=>{SW.to=e.target.value;renderSwitch()};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));$('p-taper').hidden=b.id!=='t-taper';$('p-switch').hidden=b.id!=='t-switch'});
+renderTaper();renderSwitch();
+</script>
+</body>
+</html>
