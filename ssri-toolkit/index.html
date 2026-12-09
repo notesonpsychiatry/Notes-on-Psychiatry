@@ -66,6 +66,7 @@ section{padding:56px 0}
 
 /* 6 bonus */
 .bonus{background:var(--pale);border-radius:24px;padding:34px}
+@media (max-width:640px){.bonus{padding:24px 14px}.try iframe{border-radius:12px}}
 .bonus .tag{display:inline-block;background:var(--ac);color:#fff;border-radius:999px;padding:5px 14px;font-size:12px;font-weight:700;letter-spacing:.12em}
 .vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:24px}
 .vid{text-align:center}
@@ -166,7 +167,12 @@ footer p{max-width:90ch;margin:6px 0}
   <div class="bonus">
     <span class="tag">INCLUDED</span>
     <h2 style="margin-top:12px">Two interactive <i>tools</i></h2>
-    <div class="vids">
+    <div class="try">
+      <div class="kick" style="margin:18px 0 6px">Try it now · sertraline preview</div>
+      <p style="margin:0 0 12px;color:#33425C">Build a real sertraline taper below. The toolkit unlocks all 6 SSRIs, the switch planner and the withdrawal vs relapse guide.</p>
+      <iframe id="taperFrame" src="taper-preview/" title="SSRI taper planner preview for sertraline" loading="lazy" style="width:100%;height:1100px;border:1px solid var(--line);border-radius:16px;background:#fff;display:block"></iframe>
+    </div>
+    <div class="vids" style="margin-top:22px">
       <div class="vid">
         <video src="video/taper-demo.mp4" poster="video/taper-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the SSRI taper and switch planner"></video>
         <h3>SSRI taper + switch planner</h3>
@@ -231,5 +237,6 @@ footer p{max-width:90ch;margin:6px 0}
   <p><b>For medical education only.</b> Intended for licensed clinicians and trainees. Not medical advice, and not for diagnosing or treating any individual. Does not replace clinical judgment or the official prescribing information. Confirm no contraindications or drug interactions with each patient’s individual history.</p>
   <p>© Notes on Psychiatry · <a href="/" style="color:var(--ac)">notesonpsychiatry.com</a></p>
 </footer>
+<script>addEventListener("message",e=>{if(e.data&&e.data.taperH){document.getElementById("taperFrame").style.height=(e.data.taperH+4)+"px"}});</script>
 </body>
 </html>
